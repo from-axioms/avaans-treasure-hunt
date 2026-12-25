@@ -128,7 +128,7 @@ function intro() {
     solved();
   };
   return [
-    el("h1", { textContent: "The Locked Chocolate Box" }),
+    el("h1", { textContent: "Avaan's Treasure Hunt" }),
     p("Pip, the sneakiest elf in Santa's workshop, has hidden your chocolates somewhere real. Not on this screen. Somewhere you can walk to."),
     p("Pip put five locks on the secret. Open each one to unwrap a chocolate with a letter under it. Collect all five letters and the hiding place is yours."),
     form,
