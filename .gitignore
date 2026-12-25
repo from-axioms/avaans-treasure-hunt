@@ -1,0 +1,4 @@
+# Holds the answers and the tool that locks the location. Keep off GitHub.
+set_treasure.py
+.claude/
+.DS_Store

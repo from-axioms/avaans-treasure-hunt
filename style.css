@@ -1,0 +1,57 @@
+:root{--night:#14342f;--deep:#0c2420;--cream:#fff3dc;--ink:#38180f;--choc:#5a2a1a;--choc2:#7a3d26;--foil:#f2b632;--red:#c9283e;--soft:#ecd9b6}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--night);color:var(--cream);font:500 18px/1.5 "Baloo 2",system-ui,sans-serif}
+main{max-width:580px;margin:0 auto;padding:20px 16px 40px}
+h1,h2{line-height:1.1;margin:0 0 12px;font-weight:800;text-wrap:balance}
+h1{font-size:clamp(2.2rem,10vw,3.3rem)}
+h2{font-size:1.75rem}
+p{margin:0 0 14px}
+button,input{font:inherit}
+button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--foil);outline-offset:3px}
+
+#tray{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;padding:10px;background:var(--choc);border-radius:14px;margin-bottom:20px}
+.sweet{aspect-ratio:1;display:grid;place-items:center;border-radius:10px;font-size:1.7rem;font-weight:800;background:var(--red);color:var(--cream)}
+.sweet.now{box-shadow:0 0 0 3px var(--foil)}
+.sweet.open{background:var(--choc2);color:var(--foil);box-shadow:inset 0 3px 0 #955037,inset 0 -4px 0 #48200f}
+.sweet.fresh{animation:pop .5s}
+
+#stage{background:var(--cream);color:var(--ink);border-radius:18px;padding:22px 18px}
+#stage:focus{outline:none}
+.go{background:var(--red);color:#fff;border:0;border-radius:12px;padding:11px 22px;font-weight:700;box-shadow:0 4px 0 #8b1526}
+.go:active{transform:translateY(3px);box-shadow:0 1px 0 #8b1526}
+.go:disabled{opacity:.45;cursor:not-allowed}
+.plain{background:var(--soft);color:var(--ink);border:0;border-radius:12px;padding:10px 16px;font-weight:700}
+.quiet{display:block;margin:18px auto 0;background:none;border:0;color:var(--cream);text-decoration:underline;padding:8px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
+input[type=text]{min-width:0;flex:1 1 170px;padding:10px 14px;border:2px solid var(--choc2);border-radius:12px;background:#fff;color:var(--ink);font-weight:700}
+input[type=range]{width:100%;height:36px;accent-color:var(--red)}
+.msg{min-height:1.5em;font-weight:700;margin:8px 0 0}
+.msg.bad{color:#a5142b}
+.hint{border-top:2px dashed #d5bb8d;margin-top:16px;padding-top:14px}
+.hint p{margin:10px 0 0}
+.shake{animation:shake .35s}
+
+.code{background:var(--deep);color:var(--foil);border-radius:12px;padding:16px;font-size:1.35rem;font-weight:700;letter-spacing:.06em;text-align:center;margin-bottom:12px}
+.lights{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:280px;margin:18px auto}
+.bulb{aspect-ratio:1;border:0;border-radius:50%;background:#7d7466;color:#fff;font-size:.95rem;font-weight:700}
+.bulb.on{background:var(--foil);color:var(--ink);box-shadow:0 0 0 6px #f2b63255}
+.clues{padding-left:1.3em;margin:0 0 14px}.clues li{margin-bottom:6px}
+.slots{list-style:none;padding:0;margin:0 0 14px;display:grid;gap:6px}
+.slots button{width:100%;text-align:left;border:2px dashed #b9976a;background:none;border-radius:10px;padding:8px 12px;color:var(--ink);font-weight:700}
+.slots button.full{border-style:solid;background:var(--soft)}
+.jugs{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:end;margin:16px 0}
+.jugs>div{text-align:center}
+.jug{position:relative;margin:0 auto 6px;width:92px;border:4px solid var(--ink);border-top:0;border-radius:0 0 16px 16px;overflow:hidden;background:#fff}
+.fill{position:absolute;inset:auto 0 0;background:var(--choc2);transition:height .35s}
+.jugs button{width:100%;margin-top:6px}
+.guess{display:grid;grid-template-columns:auto 1fr;gap:10px 14px;align-items:center;margin:0 0 14px}
+.guess b{background:var(--deep);color:var(--foil);padding:4px 12px;border-radius:8px;letter-spacing:.2em;font-size:1.25rem}
+.found{font-size:1.6rem;line-height:1.3;font-weight:800;background:var(--foil);border-radius:14px;padding:20px;overflow-wrap:anywhere}
+.bit{position:fixed;top:-20px;width:10px;height:16px;pointer-events:none;animation:fall linear forwards}
+
+@keyframes pop{0%{transform:scale(.3) rotate(-20deg)}70%{transform:scale(1.15)}}
+@keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.bit{display:none}}
+[hidden]{display:none!important}
